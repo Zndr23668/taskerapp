@@ -230,12 +230,12 @@ function WorkspaceApp() {
   async function sendPasswordReset() {
     if (!loginEmail.trim()) { setLoginError("Enter your RPportal email first, then choose forgot password."); return; }
     setLoginBusy(true); setLoginError("");
-    const { error } = await supabase.auth.resetPasswordForEmail(loginEmail.trim(), { redirectTo: window.location.origin });
+    const { error } = await supabase.auth.resetPasswordForEmail(loginEmail.trim(), { redirectTo: "https://rpportal-ten.vercel.app" });
     if (error) setLoginError(error.message); else setResetSent(true);
     setLoginBusy(false);
   }
   async function signOut() {
-    await supabase?.auth.signOut();
+    await supabase?.auth.signOut({ scope: "local" });
     setSelectedId(null); setTasks([]); setProfile(null); setSession(null);
   }
 
