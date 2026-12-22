@@ -102,7 +102,7 @@ Deno.serve(async (req: Request) => {
     const secretsRaw = Deno.env.get("SUPABASE_SECRET_KEYS");
     const secrets = secretsRaw ? JSON.parse(secretsRaw) : {};
     const serviceKey = secrets.default || Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
-    const anonKey = Deno.env.get("SUPABASE_ANON_KEY");
+    const anonKey = Deno.env.get("SUPABASE_ANON_KEY") || req.headers.get("apikey") || "";
     if (!projectUrl || !serviceKey || !anonKey) {
       return json(500, { error: "Supabase server credentials are not configured." }, origin);
     }
