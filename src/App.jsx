@@ -624,8 +624,13 @@ function TaskDrawer({ task, updates, loading, urls, canEdit, canDelete, busy, on
     const selected = Array.from(list || []);
     if (!selected.length) return;
     setFileBusy(true);
-    try { await onPostUpdate(task, "Files attached to this task.", selected.map(normalizeTaskFile)); onNotify("Files attached to RPTask."); }
-    catch (error) { onNotify("Could not attach files: " + friendlyError(error)); }
+    try {
+      const normalized = selected.map(normalizeTaskFile);
+      await onPostUpdate(task, "Files attached to this task.", normalized);
+      onNotify("Files attached to RPTask.");
+    } catch (error) {
+      onNotify("Could not attach files: " + friendlyError(error));
+    }
     setFileBusy(false);
     if (taskInput.current) taskInput.current.value = "";
   }
